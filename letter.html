@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>for Sophia ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff4fb4' d='M1 0h2v1h1V0h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1H0V1h1z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Press+Start+2P&family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-booting">
+
+  <div class="bg-velour" aria-hidden="true"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" aria-label="sections">
+    <a href="#galaxy" class="nav-logo" aria-label="home"><span data-sprite="heart" data-scale="3"></span></a>
+    <ul>
+      <li><a href="#galaxy">galaxy</a></li>
+      <li><a href="#memories">memories</a></li>
+      <li><a href="#playlist">playlist</a></li>
+      <li><a href="#letter">letter</a></li>
+      <li><a href="#bouquet">surprise</a></li>
+    </ul>
+    <button class="nav-sound" id="soundToggle" type="button" aria-pressed="true">♪ on</button>
+  </nav>
+
+
+
+  <!-- ============ GALAXY / TIMELINE (full screen, no box) ============ -->
+  <section id="galaxy" class="galaxy-full">
+    <div class="galaxy" id="galaxyStage">
+      <canvas class="galaxy-canvas" id="galaxyCanvas" aria-hidden="true"></canvas>
+      <div class="galaxy-head">
+        <h2 class="section-title chrome">our galaxy</h2>
+        <p class="section-sub">gallery more like galaxy XD ✦ follow the line from 01 &amp; click a frame</p>
+      </div>
+      <div class="galaxy-frames" id="galaxyFrames"></div>
+      <p class="galaxy-tbc">to be continued...</p>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="gfChrome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c3a8ee"/><stop offset=".5" stop-color="#6c4699"/>
+          <stop offset=".62" stop-color="#e4d4ff"/><stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </section>
+
+  <main>
+    <!-- ============ THE THINGS: click one to open it ============ -->
+    <section id="things" class="things" aria-label="memories, playlist and letter">
+      <p class="things-sub">pick one ✦</p>
+      <div class="things-row">
+        <button class="thing thing--memories" type="button" data-open="memories">
+          <span class="thing-art" aria-hidden="true">
+            <span class="pol pol--3"></span>
+            <span class="pol pol--2"></span>
+            <span class="pol pol--1"><span class="pol-pic" id="thingPhoto"><span data-sprite="heart" data-scale="4"></span></span><span class="pol-cap">us ♡</span></span>
+          </span>
+          <span class="thing-label">memories</span>
+        </button>
+
+        <button class="thing thing--ipod" type="button" data-open="playlist">
+          <span class="thing-art" aria-hidden="true">
+            <span class="ipod">
+              <span class="ipod-screen">
+                <span class="ipod-brand">luv pod</span>
+                <span class="ipod-now" id="ipodNow">♪ our playlist</span>
+                <span class="ipod-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+              <span class="ipod-wheel"><span class="ipod-menu">MENU</span><span class="ipod-play">▶‖</span><span class="ipod-center"></span></span>
+            </span>
+          </span>
+          <span class="thing-label">playlist</span>
+        </button>
+
+        <button class="thing thing--letter" type="button" data-open="letter">
+          <span class="thing-art" aria-hidden="true">
+            <span class="mini-env">
+              <span class="mini-paper"><i></i><i></i><i></i></span>
+              <span class="mini-front"></span>
+              <span class="mini-seal" data-sprite="heart" data-scale="4"></span>
+            </span>
+          </span>
+          <span class="thing-label">letter</span>
+        </button>
+      </div>
+    </section>
+
+
+
+    <!-- ============ BOUQUET ============ -->
+    <section id="bouquet" class="section surprise">
+      <!-- the star: tap it a few times and the bouquet bursts out (js/surprise.js) -->
+      <div class="surprise-stage" id="surpriseStage">
+        <h2 class="section-title chrome">a surprise 4 u</h2>
+        <p class="surprise-msg" id="surpriseMsg" aria-live="polite">tap the star ✦</p>
+        <button class="surprise-star" id="surpriseStar" type="button" aria-label="tap the star">
+          <svg viewBox="0 0 100 96" aria-hidden="true">
+            <defs>
+              <linearGradient id="starChrome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffbe6"/><stop offset=".42" stop-color="#ffe27a"/><stop offset=".5" stop-color="#d98a1c"/>
+                <stop offset=".6" stop-color="#ffd447"/><stop offset="1" stop-color="#fff3c2"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 3 L63 34 L97 36 L71 58 L80 92 L50 73 L20 92 L29 58 L3 36 L37 34Z" fill="url(#starChrome)" stroke="#5a2a00" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="40" cy="24" rx="5" ry="9" fill="#fff" opacity=".75" transform="rotate(25 40 24)"/>
+            <g class="star-face"><circle cx="41" cy="50" r="3.2" fill="#3a0a4f"/><circle cx="59" cy="50" r="3.2" fill="#3a0a4f"/>
+              <path d="M44 58 Q50 64 56 58" stroke="#3a0a4f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <circle cx="35" cy="57" r="3.5" fill="#ff7cc6" opacity=".7"/><circle cx="65" cy="57" r="3.5" fill="#ff7cc6" opacity=".7"/></g>
+          </svg>
+        </button>
+        <div class="surprise-pips" id="surprisePips" aria-hidden="true"></div>
+      </div>
+
+      <!-- what comes out of the star: just the bouquet + a little note -->
+      <div class="bouquet-window bouquet-reveal" id="bouquetWindow" hidden>
+        <div class="bouquet-only" id="bouquetScreen">
+          <canvas id="bouquetCanvas" tabindex="0" aria-label="a spinning bouquet of purple hibiscus, roses, delphiniums and bellflowers in a pink paper cone with a ribbon bow, drawn in text characters"></canvas>
+        </div>
+        <p class="bouquet-note" id="bouquetNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ POP-UP WINDOWS (opened from the things above) ============ -->
+  <dialog id="memories" class="app-pop" aria-label="memories">
+      <div class="window">
+        <div class="titlebar">
+          <span data-sprite="star" data-scale="2"></span>
+          <span class="titlebar-text">memories.jpg</span>
+          <span class="titlebar-btns"><button type="button" data-win="min" aria-label="minimize">_</button><button type="button" data-win="close" aria-label="close">×</button></span>
+        </div>
+        <div class="rhinestones" aria-hidden="true"></div>
+        <div class="window-body">
+          <h2 class="section-title chrome">our memories</h2>
+          <p class="section-sub">click a pic to make it big ✦</p>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+      </div>
+  </dialog>
+  <dialog id="playlist" class="app-pop" aria-label="playlist">
+      <div class="window">
+        <div class="titlebar">
+          <span data-sprite="note" data-scale="2"></span>
+          <span class="titlebar-text">playlist.mp3</span>
+          <span class="titlebar-btns"><button type="button" data-win="min" aria-label="minimize">_</button><button type="button" data-win="close" aria-label="close">×</button></span>
+        </div>
+        <div class="rhinestones" aria-hidden="true"></div>
+        <div class="window-body">
+          <h2 class="section-title chrome">sophia anne playlist</h2>
+          <p class="section-sub">songs that are about u ✦</p>
+
+          <div class="player-layout">
+            <div class="player" id="player">
+              <p class="player-brand">sophi pod</p>
+              <div class="lcd">
+                <div class="lcd-status" id="lcdStatus">■ STOPPED</div>
+                <div class="lcd-title"><span id="lcdTitle">pick a song ♡</span></div>
+                <div class="lcd-artist" id="lcdArtist">&nbsp;</div>
+                <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="progress" id="progress" role="slider" aria-label="seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="lcd-time"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+              </div>
+              <div class="wheel">
+                <button type="button" class="w-top" id="btnShuffle" aria-pressed="false" title="shuffle">SHUF</button>
+                <button type="button" class="w-left" id="btnPrev" aria-label="previous">◀◀</button>
+                <button type="button" class="w-right" id="btnNext" aria-label="next">▶▶</button>
+                <button type="button" class="w-bottom" id="btnLoop" aria-pressed="false" title="repeat song">LOOP</button>
+                <button type="button" class="w-center" id="btnPlay" aria-label="play"><span class="w-play">▶</span></button>
+              </div>
+            </div>
+
+            <div class="tracks">
+              <ol class="tracklist" id="tracklist"></ol>
+              <div class="spotify" id="spotify" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </dialog>
+  <dialog id="letter" class="app-pop" aria-label="letter">
+      <div class="window">
+        <div class="titlebar">
+          <span data-sprite="heart" data-scale="2"></span>
+          <span class="titlebar-text">letter.txt</span>
+          <span class="titlebar-btns"><button type="button" data-win="min" aria-label="minimize">_</button><button type="button" data-win="close" aria-label="close">×</button></span>
+        </div>
+        <div class="rhinestones" aria-hidden="true"></div>
+        <div class="window-body">
+          <h2 class="section-title chrome">a letter 4 u</h2>
+          <p class="section-sub">u've got mail ✦</p>
+
+          <div class="letter-stage">
+            <button class="envelope" id="envelope" type="button" aria-label="open the letter">
+              <span class="env-back"></span>
+              <span class="env-front"></span>
+              <span class="env-flap"></span>
+              <span class="env-seal" data-sprite="heart" data-scale="7"></span>
+              <span class="env-label">click to open ♡</span>
+            </button>
+
+            <article class="letter-paper" id="letterPaper" hidden>
+              <p class="letter-greeting" id="letterGreeting"></p>
+              <div class="letter-body" id="letterBody"></div>
+              <p class="letter-closing" id="letterClosing"></p>
+              <p class="letter-sign" id="letterSign"></p>
+              <div class="letter-actions">
+                <button class="px-btn small" id="letterSkip" type="button">skip ▸▸</button>
+                <button class="px-btn small alt" id="letterClose" type="button">fold it up</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+  </dialog>
+
+
+  <!-- ============ LIGHTBOX ============ -->
+  <dialog id="lightbox" class="lightbox">
+    <div class="window">
+      <div class="titlebar">
+        <span data-sprite="star" data-scale="2"></span>
+        <span class="titlebar-text" id="lbName">memory.jpg</span>
+        <span class="titlebar-btns"><button type="button" id="lbClose" aria-label="close">×</button></span>
+      </div>
+      <div class="window-body lb-body">
+        <div class="lb-photo" id="lbPhoto">
+          <img id="lbImg" alt="">
+          <span class="placeholder"><span data-sprite="heart" data-scale="10"></span><span>no photo yet ♡</span></span>
+        </div>
+        <div class="lb-text">
+          <p class="lb-date" id="lbDate"></p>
+          <h3 class="lb-title" id="lbTitle"></h3>
+          <p class="lb-caption" id="lbCaption"></p>
+          <div class="lb-nav">
+            <button class="px-btn small alt" id="lbPrev" type="button">◀ prev</button>
+            <button class="px-btn small" id="lbNext" type="button">next ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ GALAXY POPUP: picture + letter ============ -->
+  <dialog id="galaxyPop" class="galaxy-pop">
+    <div class="window">
+      <div class="titlebar">
+        <span data-sprite="star" data-scale="2"></span>
+        <span class="titlebar-text" id="gpName">chapter_01.txt</span>
+        <span class="gp-count" id="gpCount">01 / 07</span>
+        <span class="titlebar-btns"><button type="button" id="gpClose" aria-label="close">×</button></span>
+      </div>
+      <div class="rhinestones" aria-hidden="true"></div>
+      <div class="window-body gp-inner">
+        <figure class="gp-photo is-missing" id="gpPhoto">
+          <div class="gp-photo-pic">
+            <img id="gpImg" alt="">
+            <span class="placeholder"><span data-sprite="heart" data-scale="8"></span><span>picture coming soon ♡</span></span>
+          </div>
+          <figcaption id="gpDate">date coming soon</figcaption>
+        </figure>
+        <div class="gp-paper" id="gpPaper">
+          <h3 class="gp-title" id="gpTitle">chapter 01</h3>
+          <div class="gp-letter" id="gpLetter"></div>
+        </div>
+      </div>
+      <div class="gp-nav">
+        <button class="px-btn small alt" id="gpPrev" type="button">◀ before</button>
+        <button class="px-btn small" id="gpNext" type="button">after ▶</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/gift.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/galaxy.js"></script>
+  <script src="js/desk.js"></script>
+  <script src="js/bouquet.js"></script>
+  <script src="js/surprise.js"></script>
+  <script src="js/duo.js"></script>
+</body>
+</html>
