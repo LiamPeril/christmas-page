@@ -128,7 +128,7 @@
      8-BIT SOUNDS (generated, no files needed)
      ------------------------------------------------------------------ */
   const Sound = {
-    on: localStorage.getItem("sound") !== "off",
+    on: (() => { try { return localStorage.getItem("sound") !== "off"; } catch (_) { return true; } })(),
     ctx: null,
     play(notes, dur = 0.08, type = "square", vol = 0.05) {
       if (!this.on) return;
@@ -175,7 +175,7 @@
   syncSoundBtn();
   soundBtn.addEventListener("click", () => {
     Sound.on = !Sound.on;
-    localStorage.setItem("sound", Sound.on ? "on" : "off");
+    try { localStorage.setItem("sound", Sound.on ? "on" : "off"); } catch (_) { /* storage blocked: fine */ }
     syncSoundBtn();
     Sound.blip();
   });
