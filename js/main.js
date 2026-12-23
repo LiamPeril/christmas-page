@@ -474,8 +474,8 @@
     if (shuffle && tracks.length > 1) {
       do { n = Math.floor(Math.random() * tracks.length); } while (n === cur);
     }
-    const wasPlaying = !audio.paused;
-    if (load(n) && (wasPlaying || audio.ended)) play();
+    const keepGoing = !audio.paused || audio.ended; // check before load() swaps the song (it resets "ended")
+    if (load(n) && keepGoing) play();
   }
   function prev() {
     if (audio.currentTime > 3) { audio.currentTime = 0; return; }
