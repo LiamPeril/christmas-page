@@ -1124,6 +1124,7 @@ main { padding: 0 18px; }
   height: 100%;
   overflow: visible;
   filter:
+    blur(3px) /* soft + dreamy */
     drop-shadow(0 0 calc(14px + 40px * var(--glow)) rgba(255, 212, 71, calc(0.45 + 0.5 * var(--glow))))
     drop-shadow(0 0 calc(30px + 60px * var(--glow)) rgba(255, 92, 191, calc(0.25 + 0.5 * var(--glow))));
   animation: starIdle 2.4s ease-in-out infinite;
