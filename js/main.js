@@ -354,7 +354,7 @@
     grid.append(
       h(
         "figure",
-        { class: "memory", style: `--tilt:${tilts[i % tilts.length]}deg` },
+        { class: m.video ? "memory is-video" : "memory", style: `--tilt:${tilts[i % tilts.length]}deg` },
         photoBtn,
         m.date && h("span", { class: "memory-date", text: m.date }),
         h("figcaption", {}, h("h3", { text: m.title || "" }), m.caption && h("p", { text: m.caption }))

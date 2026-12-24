@@ -1216,6 +1216,10 @@ main { padding: 0 18px; }
   transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .memory:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+/* the video polaroid: own row, centred, bigger + tall like the video */
+.memory.is-video { grid-column: 1 / -1; justify-self: center; width: min(360px, 100%); --tilt: -1.5deg !important; }
+.memory.is-video .memory-photo { aspect-ratio: 9 / 14; }
+.memory.is-video .memory-play { width: 68px; height: 68px; font-size: 28px; }
 .memory::before { /* washi tape */
   content: "";
   position: absolute;
@@ -1308,6 +1312,8 @@ main { padding: 0 18px; }
 .lb-photo video { display: none; width: 100%; height: 100%; object-fit: contain; background: #1a0630; }
 .lb-photo.is-video img { display: none; }
 .lb-photo.is-video video { display: block; }
+.lb-photo.is-video { aspect-ratio: 9 / 16; height: min(72vh, 640px); justify-self: center; }
+@media (max-width: 820px) { .lb-photo.is-video { height: min(58vh, 520px); } }
 .lb-photo.is-missing video { display: none; }
 .memory-photo video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; background: linear-gradient(135deg, #d9b8ff, #ff9ad6); }
 .memory-play {
