@@ -92,7 +92,7 @@ window.SITE = {
     { date: "", title: "First Con Together", frame: "star", image: "assets/photos/3.jpeg", letter: "This one I will always remember. I was BEGGING my mom to take me to World Trade Center so I could see you. I can't believe it worked, and I was so happy seeing your beautiful face again." },
     { date: "", title: "We're Official !", frame: "mirror", image: "assets/photos/4.jpeg", letter: "Oh, July 31st. The day we watched Spider-Man: Brand New Day, our first date, and the day we actually became official. You really are my soulmate, my Iron Anne." },
     { date: "", title: "MEFCC COMICCON", frame: "cd", image: "assets/photos/5.jpeg", letter: "You don't know how many times I dream about this day. It was so fun with you, and I would do it a hundred times again. Let's go Comiccon 2027 !!" },
-    { date: "", title: "My Lois Lane", frame: "tv", image: "assets/photos/6.jpeg", letter: "" },
+    { date: "", title: "My Lois Lane", frame: "tv", image: "assets/photos/6.jpeg", letter: "You really are my Lois Lane :( I love you so much." },
     { date: "", title: "Now !", frame: "heart", image: "assets/photos/7.jpeg", letter: "" },
   ],
 
