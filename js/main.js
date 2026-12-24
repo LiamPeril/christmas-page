@@ -332,7 +332,7 @@
     // a memory can be a photo or a video ({ video: "assets/photos/x.mp4" })
     const img = m.video
       ? h("video", { muted: "", playsinline: "", preload: "metadata", poster: m.poster, "aria-hidden": "true" })
-      : h("img", { alt: m.title || "", loading: "lazy" });
+      : h("img", { alt: m.title || "a memory of us", loading: "lazy", style: m.pos ? `object-position:${m.pos}` : null });
     const photoBtn = h(
       "button",
       { class: "memory-photo", type: "button", "aria-label": `open memory: ${m.title || i + 1}`, onclick: () => openLightbox(i) },
@@ -387,7 +387,8 @@
     } else if (m.photo) {
       lbImg.onerror = () => lbPhoto.classList.add("is-missing");
       lbImg.src = m.photo;
-      lbImg.alt = m.title || "";
+      lbImg.alt = m.title || "a memory of us";
+      lbImg.style.objectPosition = m.pos || "";
     } else {
       lbPhoto.classList.add("is-missing");
     }

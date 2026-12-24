@@ -32,17 +32,18 @@ window.SITE = {
      drop photos into  assets/photos/  and point `photo` at them.
      any missing photo shows a cute placeholder, so nothing breaks.
      ------------------------------------------------------------------------ */
+  // photo or video, + optional pos (which part stays in the square crop), title, caption
   memories: [
-    { photo: "assets/photos/memory-1.jpg", title: "the first date",  date: "", caption: "write a lil something about this moment here" },
-    { photo: "assets/photos/memory-2.jpg", title: "that one trip",   date: "", caption: "the inside joke that still makes us laugh" },
-    { photo: "assets/photos/memory-3.jpg", title: "late night food", date: "", caption: "what we talked about until 3am" },
-    { photo: "assets/photos/memory-4.jpg", title: "ur birthday",     date: "", caption: "the face u made when u saw the cake" },
-    { photo: "assets/photos/memory-5.jpg", title: "a random tuesday",date: "", caption: "nothing special happened & it was perfect" },
-    { photo: "assets/photos/memory-6.jpg", title: "us, right now",   date: "", caption: "& every memory we haven't made yet" },
-    { photo: "assets/photos/memory-7.jpg", title: "memory 7",  date: "", caption: "write a lil something here" },
-    { photo: "assets/photos/memory-8.jpg", title: "memory 8",  date: "", caption: "write a lil something here" },
-    { photo: "assets/photos/memory-9.jpg", title: "memory 9",  date: "", caption: "write a lil something here" },
-    { video: "assets/photos/memory-10.mp4", title: "memory 10", date: "", caption: "write a lil something here" },
+    { photo: "assets/photos/p1.jpeg", pos: "50% 40%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p2.jpeg", pos: "50% 59%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p3.jpeg", pos: "50% 22%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p4.jpeg", pos: "50% 42%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p5.jpeg", pos: "50% 29%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p6.jpeg", pos: "50% 25%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p7.jpeg", pos: "50% 15%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p8.jpeg", pos: "50% 15%", title: "", date: "", caption: "" },
+    { photo: "assets/photos/p9.jpeg", pos: "50% 24%", title: "", date: "", caption: "" },
+    { video: "assets/photos/v1.mp4", title: "", date: "", caption: "" },
   ],
 
   /* ------------------------------------------------------------------------
