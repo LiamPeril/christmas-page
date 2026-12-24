@@ -39,6 +39,10 @@ window.SITE = {
     { photo: "assets/photos/memory-4.jpg", title: "ur birthday",     date: "", caption: "the face u made when u saw the cake" },
     { photo: "assets/photos/memory-5.jpg", title: "a random tuesday",date: "", caption: "nothing special happened & it was perfect" },
     { photo: "assets/photos/memory-6.jpg", title: "us, right now",   date: "", caption: "& every memory we haven't made yet" },
+    { photo: "assets/photos/memory-7.jpg", title: "memory 7",  date: "", caption: "write a lil something here" },
+    { photo: "assets/photos/memory-8.jpg", title: "memory 8",  date: "", caption: "write a lil something here" },
+    { photo: "assets/photos/memory-9.jpg", title: "memory 9",  date: "", caption: "write a lil something here" },
+    { photo: "assets/photos/memory-10.jpg", title: "memory 10", date: "", caption: "write a lil something here" },
   ],
 
   /* ------------------------------------------------------------------------
