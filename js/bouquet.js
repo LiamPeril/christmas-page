@@ -1041,7 +1041,8 @@
     cellH = cellW * 2;
     cols = Math.max(40, Math.floor(W / cellW));
     const wantRows = Math.round(((cols - 2) / LAYOUT_W) * LAYOUT_H) + 3;
-    const maxRows = Math.floor((window.innerHeight * Math.min(0.98, 0.8 * ZOOM)) / cellH); // size 1 = 80% of the screen tall
+    const fitH = Math.min(window.innerHeight * Math.min(0.98, 0.8 * ZOOM), window.innerHeight - 100); // size 1 = 80% of the screen tall, always leaving room for the note
+    const maxRows = Math.floor(fitH / cellH);
     rows = Math.max(24, Math.min(wantRows, maxRows));
     scale = Math.max(1, Math.min((rows - 2) / LAYOUT_H, (cols - 2) / LAYOUT_W));
 

@@ -139,7 +139,7 @@ window.SITE = {
         "Polaroids! I love a memory you can hold.",
       ],
       star: [
-        "See those little flowers? Tap them. Then again. And again. Trust me.",
+        "Click the flowers. Then again. And again. Trust me.",
         "I know what's inside those flowers. My lips are sealed. Mostly.",
       ],
       bouquet: [
@@ -211,6 +211,6 @@ window.SITE = {
     tilt: 0.30,   // camera tilt (higher = looking down into it more)
     lean: 0.0,    // tip the bouquet sideways (0 = upright)
     intro: true,  // flowers bloom in one by one the first time it's seen
-    size: 1.2,    // how big the bouquet is: 1 = old size (80% of the screen tall), 1.2 = almost full screen
+    size: 1.1,    // how big the bouquet is: 1 = 80% of the screen tall, 1.25 = biggest (1.1 leaves room for the note)
   },
 };

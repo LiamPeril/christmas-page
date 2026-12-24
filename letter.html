@@ -95,99 +95,104 @@
 
 
 
-    <!-- ============ BOUQUET ============ -->
-    <section id="bouquet" class="section surprise">
-      <!-- the star: tap it a few times and the bouquet bursts out (js/surprise.js) -->
-      <div class="surprise-stage" id="surpriseStage">
-        <h2 class="section-title chrome">a surprise 4 u</h2>
-        <p class="surprise-msg" id="surpriseMsg" aria-live="polite">tap the flowers ✿</p>
-        <button class="surprise-star" id="surpriseStar" type="button" aria-label="tap the flowers">
-          <!-- a mini version of the bouquet: pink cone, lavender band, cream cuff, purple hibiscus, roses, spikes, bow + heart tag -->
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="bqCone" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ffd3ee"/><stop offset=".45" stop-color="#ff9ad6"/><stop offset="1" stop-color="#e95bb4"/>
-              </linearGradient>
-              <radialGradient id="bqHib" cx=".5" cy=".5" r=".55">
-                <stop offset="0" stop-color="#4a0f6b"/><stop offset=".28" stop-color="#8e2bd9"/><stop offset=".75" stop-color="#c77dff"/><stop offset="1" stop-color="#eccbff"/>
-              </radialGradient>
-              <radialGradient id="bqRose" cx=".4" cy=".35" r=".7">
-                <stop offset="0" stop-color="#f1e2ff"/><stop offset="1" stop-color="#b58cf0"/>
-              </radialGradient>
-              <clipPath id="bqConeClip"><path d="M22 50 L78 50 L50 97 Z"/></clipPath>
-            </defs>
-            <!-- tissue collars peeking out behind the flowers -->
-            <path d="M14 52 Q10 40 18 34 Q16 26 26 24 L74 24 Q84 26 82 34 Q90 40 86 52 Z" fill="#e9d6ff" stroke="#4a1466" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M18 52 Q15 43 22 38 Q24 31 32 31 L68 31 Q76 31 78 38 Q85 43 82 52 Z" fill="#fff0fa" stroke="#4a1466" stroke-width="1.6" stroke-linejoin="round"/>
-            <!-- eucalyptus leaves -->
-            <ellipse cx="16" cy="40" rx="4" ry="9" fill="#6fbf8e" stroke="#2f5d43" stroke-width="1.4" transform="rotate(-35 16 40)"/>
-            <ellipse cx="84" cy="40" rx="4" ry="9" fill="#6fbf8e" stroke="#2f5d43" stroke-width="1.4" transform="rotate(35 84 40)"/>
-            <!-- delphinium / lupine spikes -->
-            <g stroke="#3a0a4f" stroke-width="1.2">
-              <circle cx="22" cy="30" r="3.6" fill="#7c4dff"/><circle cx="20" cy="23.5" r="3.2" fill="#9a6cff"/><circle cx="19" cy="17.5" r="2.7" fill="#b18cff"/><circle cx="18.5" cy="12.5" r="2.1" fill="#cbb0ff"/>
-              <circle cx="78" cy="29" r="3.6" fill="#7c4dff"/><circle cx="80" cy="22.5" r="3.2" fill="#9a6cff"/><circle cx="81.5" cy="16.5" r="2.7" fill="#b18cff"/><circle cx="82.5" cy="11.5" r="2.1" fill="#cbb0ff"/>
-            </g>
-            <!-- lavender roses -->
-            <g stroke="#3a0a4f" stroke-width="1.6">
-              <circle cx="29" cy="41" r="10" fill="url(#bqRose)"/>
-              <circle cx="71" cy="41" r="10" fill="url(#bqRose)"/>
-            </g>
-            <g fill="none" stroke="#7a48c9" stroke-width="1.5" stroke-linecap="round">
-              <path d="M29 41 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -6 -1 a6 6 0 1 1 10 4"/>
-              <path d="M71 41 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -6 -1 a6 6 0 1 1 10 4"/>
-            </g>
-            <!-- big purple hibiscus -->
-            <g transform="translate(50 30)" stroke="#3a0a4f" stroke-width="1.6" fill="url(#bqHib)">
-              <ellipse cx="0" cy="-11" rx="9.5" ry="12"/>
-              <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(72)"/>
-              <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(144)"/>
-              <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(216)"/>
-              <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(288)"/>
-            </g>
-            <circle cx="50" cy="30" r="5" fill="#4a0f6b"/>
-            <path d="M50 30 Q55 22 62 15" fill="none" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"/>
-            <g fill="#ffd447" stroke="#7a4a00" stroke-width=".8"><circle cx="62" cy="15" r="2.2"/><circle cx="59" cy="14.5" r="1.5"/><circle cx="63.5" cy="18" r="1.5"/></g>
-            <!-- baby's breath -->
-            <g fill="#fff" stroke="#b58cf0" stroke-width=".6">
-              <circle cx="36" cy="20" r="1.8"/><circle cx="39" cy="15" r="1.5"/><circle cx="64" cy="26" r="1.6"/><circle cx="14" cy="30" r="1.5"/><circle cx="86" cy="31" r="1.5"/><circle cx="40" cy="47" r="1.5"/><circle cx="61" cy="48" r="1.5"/><circle cx="27" cy="13" r="1.3"/><circle cx="73" cy="12" r="1.3"/>
-            </g>
-            <!-- paper cone + lavender band + printed hearts -->
-            <path d="M22 50 L78 50 L50 97 Z" fill="url(#bqCone)" stroke="#4a1466" stroke-width="2.4" stroke-linejoin="round"/>
-            <g clip-path="url(#bqConeClip)">
-              <rect x="0" y="80" width="100" height="5" fill="#c8a4ff"/>
-              <g fill="#ff5cbf" opacity=".8">
-                <path d="M33 70 c-1.6-2.2-4.4-.6-3 1.6 l3 3 3-3 c1.4-2.2-1.4-3.8-3-1.6z"/>
-                <path d="M67 70 c-1.6-2.2-4.4-.6-3 1.6 l3 3 3-3 c1.4-2.2-1.4-3.8-3-1.6z"/>
-                <path d="M50 88 c-1.3-1.8-3.6-.5-2.4 1.3 l2.4 2.4 2.4-2.4 c1.2-1.8-1.1-3.1-2.4-1.3z"/>
-              </g>
-              <path d="M26 52 L40 52 L48 92 Z" fill="#fff" opacity=".35"/>
-            </g>
-            <!-- cream cuff -->
-            <path d="M20 50 Q25 46 30 50 Q35 46 40 50 Q45 46 50 50 Q55 46 60 50 Q65 46 70 50 Q75 46 80 50 L77 55 L23 55 Z" fill="#fff6dc" stroke="#4a1466" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- ribbon bow + curly tails + heart tag -->
-            <g stroke="#4a1466" stroke-width="1.6" stroke-linejoin="round">
-              <path d="M50 76 Q37 68 35 75 Q36 83 50 77 Z" fill="#c77dff"/>
-              <path d="M50 76 Q63 68 65 75 Q64 83 50 77 Z" fill="#c77dff"/>
-              <path d="M49 77 Q44 86 40 92 Q38 95 41 96" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M51 77 Q55 85 58 88" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="50" cy="76.5" r="3" fill="#a64dff"/>
-              <path d="M62 89 c-2.4-3.4-7-1-4.6 2.4 l4.6 4.6 4.6-4.6 c2.4-3.4-2.2-5.8-4.6-2.4z" fill="#ff5cbf"/>
-            </g>
-            <line x1="58" y1="88" x2="62" y2="89.5" stroke="#4a1466" stroke-width="1"/>
-          </svg>
-        </button>
-        <div class="surprise-pips" id="surprisePips" aria-hidden="true"></div>
-      </div>
-
-      <!-- what comes out of the star: just the bouquet + a little note -->
-      <div class="bouquet-window bouquet-reveal" id="bouquetWindow" hidden>
-        <div class="bouquet-only" id="bouquetScreen">
-          <canvas id="bouquetCanvas" tabindex="0" aria-label="a spinning bouquet of purple hibiscus, roses, delphiniums and bellflowers in a pink paper cone with a ribbon bow, drawn in text characters"></canvas>
-        </div>
-        <p class="bouquet-note" id="bouquetNote"></p>
-      </div>
-    </section>
   </main>
+
+  <button class="surprise-tab" id="surpriseTab" type="button" aria-haspopup="dialog"><span class="surprise-tab-ico" aria-hidden="true">✿</span><span class="surprise-tab-text">click here for a surprise</span></button>
+  <div class="surprise-pop" id="surprisePop" role="dialog" aria-modal="true" aria-label="a surprise" hidden>
+    <button class="surprise-close" id="surpriseClose" type="button" aria-label="close the surprise">×</button>
+      <!-- ============ SURPRISE: its own pop-up, opened from the side button (js/surprise.js) ============ -->
+      <section id="bouquet" class="section surprise">
+        <!-- the star: tap it a few times and the bouquet bursts out (js/surprise.js) -->
+        <div class="surprise-stage" id="surpriseStage">
+          <h2 class="section-title chrome">a surprise 4 u</h2>
+          <p class="surprise-msg" id="surpriseMsg" aria-live="polite">click to open ✿</p>
+          <button class="surprise-star" id="surpriseStar" type="button" aria-label="click to open the surprise">
+            <!-- a mini version of the bouquet: pink cone, lavender band, cream cuff, purple hibiscus, roses, spikes, bow + heart tag -->
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="bqCone" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffd3ee"/><stop offset=".45" stop-color="#ff9ad6"/><stop offset="1" stop-color="#e95bb4"/>
+                </linearGradient>
+                <radialGradient id="bqHib" cx=".5" cy=".5" r=".55">
+                  <stop offset="0" stop-color="#4a0f6b"/><stop offset=".28" stop-color="#8e2bd9"/><stop offset=".75" stop-color="#c77dff"/><stop offset="1" stop-color="#eccbff"/>
+                </radialGradient>
+                <radialGradient id="bqRose" cx=".4" cy=".35" r=".7">
+                  <stop offset="0" stop-color="#f1e2ff"/><stop offset="1" stop-color="#b58cf0"/>
+                </radialGradient>
+                <clipPath id="bqConeClip"><path d="M22 50 L78 50 L50 97 Z"/></clipPath>
+              </defs>
+              <!-- tissue collars peeking out behind the flowers -->
+              <path d="M14 52 Q10 40 18 34 Q16 26 26 24 L74 24 Q84 26 82 34 Q90 40 86 52 Z" fill="#e9d6ff" stroke="#4a1466" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18 52 Q15 43 22 38 Q24 31 32 31 L68 31 Q76 31 78 38 Q85 43 82 52 Z" fill="#fff0fa" stroke="#4a1466" stroke-width="1.6" stroke-linejoin="round"/>
+              <!-- eucalyptus leaves -->
+              <ellipse cx="16" cy="40" rx="4" ry="9" fill="#6fbf8e" stroke="#2f5d43" stroke-width="1.4" transform="rotate(-35 16 40)"/>
+              <ellipse cx="84" cy="40" rx="4" ry="9" fill="#6fbf8e" stroke="#2f5d43" stroke-width="1.4" transform="rotate(35 84 40)"/>
+              <!-- delphinium / lupine spikes -->
+              <g stroke="#3a0a4f" stroke-width="1.2">
+                <circle cx="22" cy="30" r="3.6" fill="#7c4dff"/><circle cx="20" cy="23.5" r="3.2" fill="#9a6cff"/><circle cx="19" cy="17.5" r="2.7" fill="#b18cff"/><circle cx="18.5" cy="12.5" r="2.1" fill="#cbb0ff"/>
+                <circle cx="78" cy="29" r="3.6" fill="#7c4dff"/><circle cx="80" cy="22.5" r="3.2" fill="#9a6cff"/><circle cx="81.5" cy="16.5" r="2.7" fill="#b18cff"/><circle cx="82.5" cy="11.5" r="2.1" fill="#cbb0ff"/>
+              </g>
+              <!-- lavender roses -->
+              <g stroke="#3a0a4f" stroke-width="1.6">
+                <circle cx="29" cy="41" r="10" fill="url(#bqRose)"/>
+                <circle cx="71" cy="41" r="10" fill="url(#bqRose)"/>
+              </g>
+              <g fill="none" stroke="#7a48c9" stroke-width="1.5" stroke-linecap="round">
+                <path d="M29 41 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -6 -1 a6 6 0 1 1 10 4"/>
+                <path d="M71 41 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -6 -1 a6 6 0 1 1 10 4"/>
+              </g>
+              <!-- big purple hibiscus -->
+              <g transform="translate(50 30)" stroke="#3a0a4f" stroke-width="1.6" fill="url(#bqHib)">
+                <ellipse cx="0" cy="-11" rx="9.5" ry="12"/>
+                <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-11" rx="9.5" ry="12" transform="rotate(288)"/>
+              </g>
+              <circle cx="50" cy="30" r="5" fill="#4a0f6b"/>
+              <path d="M50 30 Q55 22 62 15" fill="none" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"/>
+              <g fill="#ffd447" stroke="#7a4a00" stroke-width=".8"><circle cx="62" cy="15" r="2.2"/><circle cx="59" cy="14.5" r="1.5"/><circle cx="63.5" cy="18" r="1.5"/></g>
+              <!-- baby's breath -->
+              <g fill="#fff" stroke="#b58cf0" stroke-width=".6">
+                <circle cx="36" cy="20" r="1.8"/><circle cx="39" cy="15" r="1.5"/><circle cx="64" cy="26" r="1.6"/><circle cx="14" cy="30" r="1.5"/><circle cx="86" cy="31" r="1.5"/><circle cx="40" cy="47" r="1.5"/><circle cx="61" cy="48" r="1.5"/><circle cx="27" cy="13" r="1.3"/><circle cx="73" cy="12" r="1.3"/>
+              </g>
+              <!-- paper cone + lavender band + printed hearts -->
+              <path d="M22 50 L78 50 L50 97 Z" fill="url(#bqCone)" stroke="#4a1466" stroke-width="2.4" stroke-linejoin="round"/>
+              <g clip-path="url(#bqConeClip)">
+                <rect x="0" y="80" width="100" height="5" fill="#c8a4ff"/>
+                <g fill="#ff5cbf" opacity=".8">
+                  <path d="M33 70 c-1.6-2.2-4.4-.6-3 1.6 l3 3 3-3 c1.4-2.2-1.4-3.8-3-1.6z"/>
+                  <path d="M67 70 c-1.6-2.2-4.4-.6-3 1.6 l3 3 3-3 c1.4-2.2-1.4-3.8-3-1.6z"/>
+                  <path d="M50 88 c-1.3-1.8-3.6-.5-2.4 1.3 l2.4 2.4 2.4-2.4 c1.2-1.8-1.1-3.1-2.4-1.3z"/>
+                </g>
+                <path d="M26 52 L40 52 L48 92 Z" fill="#fff" opacity=".35"/>
+              </g>
+              <!-- cream cuff -->
+              <path d="M20 50 Q25 46 30 50 Q35 46 40 50 Q45 46 50 50 Q55 46 60 50 Q65 46 70 50 Q75 46 80 50 L77 55 L23 55 Z" fill="#fff6dc" stroke="#4a1466" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- ribbon bow + curly tails + heart tag -->
+              <g stroke="#4a1466" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M50 76 Q37 68 35 75 Q36 83 50 77 Z" fill="#c77dff"/>
+                <path d="M50 76 Q63 68 65 75 Q64 83 50 77 Z" fill="#c77dff"/>
+                <path d="M49 77 Q44 86 40 92 Q38 95 41 96" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M51 77 Q55 85 58 88" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="50" cy="76.5" r="3" fill="#a64dff"/>
+                <path d="M62 89 c-2.4-3.4-7-1-4.6 2.4 l4.6 4.6 4.6-4.6 c2.4-3.4-2.2-5.8-4.6-2.4z" fill="#ff5cbf"/>
+              </g>
+              <line x1="58" y1="88" x2="62" y2="89.5" stroke="#4a1466" stroke-width="1"/>
+            </svg>
+          </button>
+          <div class="surprise-pips" id="surprisePips" aria-hidden="true"></div>
+        </div>
+
+        <!-- what comes out of the star: just the bouquet + a little note -->
+        <div class="bouquet-window bouquet-reveal" id="bouquetWindow" hidden>
+          <div class="bouquet-only" id="bouquetScreen">
+            <canvas id="bouquetCanvas" tabindex="0" aria-label="a spinning bouquet of purple hibiscus, roses, delphiniums and bellflowers in a pink paper cone with a ribbon bow, drawn in text characters"></canvas>
+          </div>
+          <p class="bouquet-note" id="bouquetNote"></p>
+        </div>
+      </section>
+  </div>
 
   <!-- ============ POP-UP WINDOWS (opened from the things above) ============ -->
   <dialog id="memories" class="app-pop" aria-label="memories">

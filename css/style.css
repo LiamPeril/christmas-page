@@ -1184,7 +1184,7 @@ main { padding: 0 18px; }
 
 .surprise-bit {
   position: fixed;
-  z-index: 90;
+  z-index: 170; /* above the surprise pop-up */
   pointer-events: none;
   transform: translate(-50%, -50%);
   text-shadow: 0 0 8px currentColor;
@@ -1198,7 +1198,7 @@ main { padding: 0 18px; }
 .surprise-flash {
   position: fixed;
   inset: 0;
-  z-index: 89;
+  z-index: 165;
   pointer-events: none;
   background: radial-gradient(circle at var(--x) var(--y), #fff 0, rgba(255, 211, 238, 0.9) 12%, rgba(255, 92, 191, 0.4) 30%, transparent 60%);
   animation: flash 0.9s ease-out forwards;
@@ -1824,7 +1824,7 @@ main { padding: 0 18px; }
 }
 
 /* ---------- touch screens (phones + iPad) ---------- */
-button, a, [data-open], .gift, .gift-open, .surprise-star, .wv-btn, .gf {
+button, a, [data-open], .gift, .gift-open, .surprise-star, .surprise-tab, .surprise-close, .wv-btn, .gf {
   touch-action: manipulation;          /* fast taps count as taps, not a zoom */
   -webkit-tap-highlight-color: transparent;
 }
@@ -1855,3 +1855,77 @@ button, a, [data-open], .gift, .gift-open, .surprise-star, .wv-btn, .gf {
 .peek--left.is-out { transform: translate(calc(var(--h) * -0.3), -50%) rotate(calc(90deg + var(--tilt))); }
 .peek--right { right: 0; top: var(--along); transform: translate(calc(var(--h) * 0.85), -50%) rotate(calc(-90deg + var(--tilt))); }
 .peek--right.is-out { transform: translate(calc(var(--h) * 0.3), -50%) rotate(calc(-90deg + var(--tilt))); }
+
+/* ---------- the surprise: side button + its own pop-up (js/surprise.js) ---------- */
+.surprise-tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px 16px 11px;
+  border: 0;
+  border-radius: 16px 0 0 16px;
+  font-family: var(--px);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #7a1d6a;
+  background: linear-gradient(180deg, #ff6fc4, #c35cf5 55%, #7c3fe0);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #8350bd, 0 0 26px rgba(255, 92, 191, 0.85);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: padding 0.2s;
+  animation: tabGlow 1.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.surprise-tab-text { writing-mode: vertical-rl; } /* a slim tab on the right edge, text going down */
+.surprise-tab-ico { font-size: 20px; color: #fff7c2; text-shadow: 0 0 10px #ffd447; animation: tabSpin 4s linear infinite; }
+.surprise-tab:hover, .surprise-tab:focus-visible { padding-right: 16px; filter: brightness(1.12); }
+.surprise-tab:focus-visible { outline: 3px dashed var(--gold); outline-offset: 4px; }
+@keyframes tabGlow { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #8350bd, 0 0 44px rgba(255, 92, 191, 1); } }
+@keyframes tabSpin { to { transform: rotate(360deg); } }
+body.is-booting .surprise-tab, body.surprise-open .surprise-tab { display: none; }
+@media (max-width: 700px) { .surprise-tab { padding: 14px 8px; font-size: 9px; gap: 8px; } .surprise-tab:hover, .surprise-tab:focus-visible { padding-right: 8px; } }
+
+.surprise-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 150; /* over the menu, Wanda/Vision and the peeking babies */
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable; /* a scrollbar popping in/out would make the bouquet resize in a loop */
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(124, 63, 224, 0.55), transparent 60%),
+    rgba(22, 4, 36, 0.96);
+  animation: popIn 0.35s ease-out;
+}
+.surprise-pop[hidden] { display: none; }
+@keyframes popIn { from { opacity: 0; } }
+.surprise-pop > .surprise { width: 100%; padding: 12px 0; }
+.surprise-pop .surprise-stage { min-height: 0; padding-bottom: 20px; }
+.surprise-close {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-family: var(--px);
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6fc4, #8f4be0);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #8350bd, 0 0 16px rgba(255, 92, 191, 0.7);
+  cursor: pointer;
+}
+.surprise-close:focus-visible { outline: 3px dashed var(--gold); outline-offset: 4px; }
+body.surprise-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .surprise-tab, .surprise-tab-ico { animation: none; } }

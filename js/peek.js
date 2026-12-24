@@ -24,7 +24,7 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
   function peek() {
-    if (document.hidden || document.body.classList.contains("is-booting") || document.querySelector("dialog[open]")) return later();
+    if (document.hidden || document.body.classList.contains("is-booting") || document.querySelector("dialog[open]") || document.body.classList.contains("surprise-open")) return later();
     last = IMGS.length > 1 ? (last + 1 + Math.floor(Math.random() * (IMGS.length - 1))) % IMGS.length : 0; // take turns
     lastSide = pick(["bottom", "left", "right"].filter((s) => s !== lastSide));
     el.src = IMGS[last];

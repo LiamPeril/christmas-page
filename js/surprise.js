@@ -1,5 +1,6 @@
 /* ==========================================================================
-   surprise.js — the star that hides the bouquet.
+   surprise.js — the little bouquet that hides the big bouquet, in its own
+   pop-up opened from the "click here for a surprise" button on the side.
    tap it → "tap it again" → "again" → … (lines in js/config.js → surprise).
    it grows and wiggles more with every tap. the tap after the last line
    makes it burst into sparkles + flowers, and the bouquet blooms out.
@@ -105,4 +106,37 @@
   }
 
   star.addEventListener("click", tap);
+
+  /* ---------- the pop-up + the side button that opens it ---------- */
+  const pop = document.getElementById("surprisePop");
+  const tab = document.getElementById("surpriseTab");
+  const closeBtn = document.getElementById("surpriseClose");
+  if (!pop || !tab) return;
+  let lastFocus = null;
+  function openPop() {
+    if (!pop.hidden) return;
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close()); // one thing at a time
+    lastFocus = document.activeElement;
+    pop.hidden = false;
+    pop.scrollTop = 0;
+    document.body.classList.add("surprise-open");
+    if (Sound) Sound.coin();
+    if (done && window.BouquetRefresh) window.BouquetRefresh(); // already bloomed: re-size it now that it's visible
+    (done ? closeBtn : star).focus({ preventScroll: true });
+  }
+  function closePop() {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    document.body.classList.remove("surprise-open");
+    if (Sound) Sound.blip();
+    (lastFocus && lastFocus.focus ? lastFocus : tab).focus({ preventScroll: true });
+  }
+  tab.addEventListener("click", openPop);
+  closeBtn.addEventListener("click", closePop);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) closePop(); });
+  // the "surprise" link in the menu opens it too
+  document.querySelectorAll('.nav a[href="#bouquet"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openPop(); }));
+  // ?skip#bouquet opens it straight away (handy while editing)
+  if (location.hash === "#bouquet" && /[?&]skip\b/.test(location.search)) setTimeout(openPop, 0);
+  window.SurprisePop = { open: openPop, close: closePop };
 })();
