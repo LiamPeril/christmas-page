@@ -193,6 +193,16 @@ window.SITE = {
      ------------------------------------------------------------------------ */
   surprise: ["tap it again", "again", "again!", "again!!", "one more time ♡"],
 
+  /* ------------------------------------------------------------------------
+     PEEK — the Sylvanian babies peeking in from the screen edges
+     ------------------------------------------------------------------------ */
+  peek: {
+    show: true,
+    every: 3,     // seconds between peeks (a little random on top)
+    stay: 2.2,    // seconds each one stays out
+    images: ["assets/peek/panda.png", "assets/peek/mouse.png"],
+  },
+
   bouquet: {
     note: "Merry Christmas !! I love you 3000",   // the little message under the bouquet
    

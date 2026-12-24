@@ -1834,3 +1834,24 @@ button, a, [data-open], .gift, .gift-open, .surprise-star, .wv-btn, .gf {
   .nav a { font-size: 7px; padding: 8px 4px; }
   .nav-sound { font-size: 7px; padding: 7px 5px; }
 }
+
+/* ---------- Sylvanian babies peeking in from the edges (js/peek.js) ---------- */
+.peek {
+  --h: clamp(110px, 19vh, 200px);
+  position: fixed;
+  z-index: 44; /* under Wanda/Vision + the menu, never over pop-ups */
+  height: var(--h);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(20, 0, 30, 0.55));
+  transition: transform 0.6s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+/* bottom: pops up, head + shoulders showing */
+.peek--bottom { bottom: 0; left: var(--along); transform: translate(-50%, 112%) rotate(var(--tilt)); transform-origin: 50% 100%; }
+.peek--bottom.is-out { transform: translate(-50%, 42%) rotate(var(--tilt)); }
+/* sides: lean in sideways, head first */
+.peek--left { left: 0; top: var(--along); transform: translate(calc(var(--h) * -0.85), -50%) rotate(calc(90deg + var(--tilt))); }
+.peek--left.is-out { transform: translate(calc(var(--h) * -0.3), -50%) rotate(calc(90deg + var(--tilt))); }
+.peek--right { right: 0; top: var(--along); transform: translate(calc(var(--h) * 0.85), -50%) rotate(calc(-90deg + var(--tilt))); }
+.peek--right.is-out { transform: translate(calc(var(--h) * 0.3), -50%) rotate(calc(-90deg + var(--tilt))); }
