@@ -551,7 +551,7 @@
     root.className = "gift";
     root.innerHTML = `
       <canvas class="gift-canvas" aria-hidden="true"></canvas>
-      <p class="gift-title chrome">a gift 4 u</p>
+      <p class="gift-title chrome">for you \u2661</p>
       <button class="gift-open" type="button" aria-label="open your gift"></button>
       <p class="gift-hint">click to open \u2661</p>`;
     document.body.append(root);
@@ -560,7 +560,6 @@
     const titleEl = root.querySelector(".gift-title");
     const hintEl = root.querySelector(".gift-hint");
     const openBtn = root.querySelector(".gift-open");
-    if (name) titleEl.textContent = `a gift 4 ${name}`;
 
     let VW = 0, VH = 0, dpr = 1, U = 100, gift = null, bg = null, settled = null, sg = null;
     let cx = 0, bodyX = 0, bodyY = 0, stars = [];
