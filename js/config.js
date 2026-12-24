@@ -139,8 +139,8 @@ window.SITE = {
         "Polaroids! I love a memory you can hold.",
       ],
       star: [
-        "See that star? Tap it. Then tap it again. And again. Trust me.",
-        "I know what's behind the star. My lips are sealed. Mostly.",
+        "See those little flowers? Tap them. Then again. And again. Trust me.",
+        "I know what's inside those flowers. My lips are sealed. Mostly.",
       ],
       bouquet: [
         "Flowers that never wilt. Even I can't pull that off.",
@@ -170,8 +170,8 @@ window.SITE = {
         "Those polaroids are memories. I keep mine in a stone. Yours look much nicer.",
       ],
       star: [
-        "The star requires several taps. I counted. I will not spoil the number.",
-        "Statistically, something wonderful happens if you keep tapping that star.",
+        "The flowers require several taps. I counted. I will not spoil the number.",
+        "Statistically, something wonderful happens if you keep tapping those flowers.",
       ],
       bouquet: [
         "A bouquet that spins forever. I could watch it for hours. I may.",
