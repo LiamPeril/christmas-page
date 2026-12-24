@@ -38,7 +38,7 @@ window.SITE = {
     { photo: "assets/photos/p1.jpeg", pos: "50% 40%", title: "the first date", date: "", caption: "write a lil something about this moment here" },
     { photo: "assets/photos/p2.jpeg", pos: "50% 59%", title: "that one trip", date: "", caption: "the inside joke that still makes us laugh" },
     { photo: "assets/photos/p3.jpeg", pos: "50% 22%", title: "late night food", date: "", caption: "what we talked about until 3am" },
-    { photo: "assets/photos/p4.jpeg", pos: "50% 42%", title: "ur birthday", date: "", caption: "the face u made when u saw the cake" },
+    { photo: "assets/photos/p4.jpeg", pos: "50% 26%", title: "ur birthday", date: "", caption: "the face u made when u saw the cake" },
     { photo: "assets/photos/p5.jpeg", pos: "50% 29%", title: "a random tuesday", date: "", caption: "nothing special happened & it was perfect" },
     { photo: "assets/photos/p6.jpeg", pos: "50% 25%", title: "us, right now", date: "", caption: "& every memory we haven't made yet" },
     { photo: "assets/photos/p7.jpeg", pos: "50% 15%", title: "memory 7", date: "", caption: "write a lil something here" },
