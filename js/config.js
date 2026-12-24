@@ -87,14 +87,14 @@ window.SITE = {
      the first entry is 01 (where it started), the last is the newest.
        date:   shows under the frame + in the popup   e.g. "jan 2024"
        title:  big title above the letter
-       frame:  heart | polaroid | star | mirror | cd | tv
+       frame:  heart | polaroid | photobooth | star | mirror | cd | tv
        image:  "assets/photos/something.jpg"
        letter: the letter for that moment (leave a blank line between paragraphs)
      add or remove entries to change how many frames there are.
      ------------------------------------------------------------------------ */
   galaxy: [
     { date: "", title: "Bestfriends", frame: "heart", image: "assets/photos/1.jpeg", letter: "When we were just two best friends getting to know each other, who would eventually fall in love !\n\nYk, sometimes I wish I could go back to this time so I could relive it all over again with you." },
-    { date: "", title: "Newly Loved", frame: "polaroid", image: "assets/photos/2.jpeg", letter: "Ouhh shii, I confessed and we started loving each other !! No more secrets hehehe\n\nWe were so nervous back then, and it's our first polaroid together !! Yay, I love you" },
+    { date: "", title: "Newly Loved", frame: "photobooth", image: "assets/photos/2.jpeg", letter: "Ouhh shii, I confessed and we started loving each other !! No more secrets hehehe\n\nWe were so nervous back then, and it's our first photobooth together !! Yay, I love you" },
     { date: "", title: "First Con Together", frame: "star", image: "assets/photos/3.jpeg", letter: "This one I will always remember. I was BEGGING my mom to take me to World Trade Center so I could see you. I can't believe it worked, and I was so happy seeing your beautiful face again." },
     { date: "", title: "We're Official !", frame: "mirror", image: "assets/photos/4.jpeg", letter: "Oh, July 31st. The day we watched Spider-Man: Brand New Day, our first date, and the day we actually became official. You really are my soulmate, my Iron Anne." },
     { date: "", title: "MEFCC COMICCON", frame: "cd", image: "assets/photos/5.jpeg", letter: "You don't know how many times I dream about this day. It was so fun with you, and I would do it a hundred times again. Let's go Comiccon 2027 !!" },
@@ -162,12 +162,12 @@ window.SITE = {
       galaxy: [
         "I have mapped this galaxy. Every star on the path leads to you.",
         "There are more chapters to come. I have checked. 'To be continued' is very promising.",
-        "Each frame is a memory. I find the polaroid one particularly well made.",
+        "Each frame is a memory. I find the photobooth one particularly well made.",
       ],
       desk: [
         "I attempted to open the envelope. It is not addressed to me. I put it back.",
         "The playlist begins with 'True'. I find that very fitting.",
-        "Those polaroids are memories. I keep mine in a stone. Yours look much nicer.",
+        "Those frames are memories. I keep mine in a stone. Yours look much nicer.",
       ],
       star: [
         "The flowers require several taps. I counted. I will not spoil the number.",

@@ -7,7 +7,7 @@
    the frames come from SITE.galaxy in js/config.js (one entry = one chapter):
      date   — shown under the frame + in the popup   e.g. "jan 2024"
      title  — big title in the popup
-     frame  — heart | polaroid | star | mirror | cd | tv   (the frame's look)
+     frame  — heart | polaroid | photobooth | star | mirror | cd | tv   (the frame's look)
      image  — "assets/photos/whatever.jpg"  (inside the frame + in the popup)
      letter — the letter for that moment (blank lines = new paragraphs)
    empty fields show placeholders.
@@ -220,7 +220,7 @@
   /* ------------------------------------------------------------------
      THE FRAMES
      ------------------------------------------------------------------ */
-  const LOOKS = ["heart", "polaroid", "star", "mirror", "cd", "tv"];
+  const LOOKS = ["heart", "polaroid", "star", "mirror", "cd", "tv", "photobooth"];
   const SVGS = {
     heart: `<svg viewBox="0 0 100 92" class="gf-shape"><path d="M50 88 C20 66 4 50 4 28 C4 12 16 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C84 4 96 12 96 28 C96 50 80 66 50 88Z" fill="url(#gfChrome)" stroke="#3a0a4f" stroke-width="3"/></svg>`,
     star: `<svg viewBox="0 0 100 96" class="gf-shape"><path d="M50 3 L63 34 L97 36 L71 58 L80 92 L50 73 L20 92 L29 58 L3 36 L37 34Z" fill="url(#gfChrome)" stroke="#3a0a4f" stroke-width="3" stroke-linejoin="round"/></svg>`,
@@ -235,7 +235,9 @@
     return `
       <button class="gf gf--${look}" type="button" data-i="${i}" aria-label="open ${esc(labelOf(item, i))}">
         <span class="gf-num">${num(i)}</span>
-        <span class="gf-art">${SVGS[look] || ""}<span class="gf-pic">${pic}</span></span>
+        <span class="gf-art">${SVGS[look] || ""}${look === "photobooth"
+          ? `<span class="gf-pic gf-shot">✧</span><span class="gf-pic">${pic}</span><span class="gf-pic gf-shot">♡</span>` // a strip of 3 shots
+          : `<span class="gf-pic">${pic}</span>`}</span>
         <span class="gf-label">${esc(labelOf(item, i))}</span>
       </button>`;
   }).join("");
