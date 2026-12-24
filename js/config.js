@@ -93,7 +93,7 @@ window.SITE = {
     { date: "", title: "We're Official !", frame: "mirror", image: "assets/photos/4.jpeg", letter: "Oh, July 31st. The day we watched Spider-Man: Brand New Day, our first date, and the day we actually became official. You really are my soulmate, my Iron Anne." },
     { date: "", title: "MEFCC COMICCON", frame: "cd", image: "assets/photos/5.jpeg", letter: "You don't know how many times I dream about this day. It was so fun with you, and I would do it a hundred times again. Let's go Comiccon 2027 !!" },
     { date: "", title: "My Lois Lane", frame: "tv", image: "assets/photos/6.jpeg", letter: "You really are my Lois Lane :( I love you so much." },
-    { date: "", title: "Now !", frame: "heart", image: "assets/photos/7.jpeg", letter: "" },
+    { date: "", title: "Now !", frame: "heart", image: "assets/photos/7.jpeg", letter: "And now we're here ! I'm so thankful for you, and I will always express that. Although we have our own setbacks and our own faults with eo, I wouldn't wanna have that with anyone else but you. I will continue loving you to the fullest and become your husband and best friend in the future. I love you 3000, Iron Anne !!" },
   ],
 
   /* ------------------------------------------------------------------------
