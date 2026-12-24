@@ -33,12 +33,12 @@ window.SITE = {
      any missing photo shows a cute placeholder, so nothing breaks.
      ------------------------------------------------------------------------ */
   memories: [
-    { photo: "assets/photos/memory-1.jpg", title: "the first date",  date: "01.01.24", caption: "write a lil something about this moment here" },
-    { photo: "assets/photos/memory-2.jpg", title: "that one trip",   date: "03.14.24", caption: "the inside joke that still makes us laugh" },
-    { photo: "assets/photos/memory-3.jpg", title: "late night food", date: "05.02.24", caption: "what we talked about until 3am" },
-    { photo: "assets/photos/memory-4.jpg", title: "ur birthday",     date: "07.21.24", caption: "the face u made when u saw the cake" },
-    { photo: "assets/photos/memory-5.jpg", title: "a random tuesday",date: "09.09.24", caption: "nothing special happened & it was perfect" },
-    { photo: "assets/photos/memory-6.jpg", title: "us, right now",   date: "12.25.26", caption: "& every memory we haven't made yet" },
+    { photo: "assets/photos/memory-1.jpg", title: "the first date",  date: "", caption: "write a lil something about this moment here" },
+    { photo: "assets/photos/memory-2.jpg", title: "that one trip",   date: "", caption: "the inside joke that still makes us laugh" },
+    { photo: "assets/photos/memory-3.jpg", title: "late night food", date: "", caption: "what we talked about until 3am" },
+    { photo: "assets/photos/memory-4.jpg", title: "ur birthday",     date: "", caption: "the face u made when u saw the cake" },
+    { photo: "assets/photos/memory-5.jpg", title: "a random tuesday",date: "", caption: "nothing special happened & it was perfect" },
+    { photo: "assets/photos/memory-6.jpg", title: "us, right now",   date: "", caption: "& every memory we haven't made yet" },
   ],
 
   /* ------------------------------------------------------------------------
