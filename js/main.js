@@ -329,14 +329,23 @@
   const tilts = [-3, 2, -1.5, 3, -2, 1.5];
 
   memories.forEach((m, i) => {
-    const img = h("img", { alt: m.title || "", loading: "lazy" });
+    // a memory can be a photo or a video ({ video: "assets/photos/x.mp4" })
+    const img = m.video
+      ? h("video", { muted: "", playsinline: "", preload: "metadata", poster: m.poster, "aria-hidden": "true" })
+      : h("img", { alt: m.title || "", loading: "lazy" });
     const photoBtn = h(
       "button",
       { class: "memory-photo", type: "button", "aria-label": `open memory: ${m.title || i + 1}`, onclick: () => openLightbox(i) },
       img,
-      h("span", { class: "placeholder" }, sprite("heart", 7), h("span", { text: "add a photo ♡" }), h("small", { text: m.photo || "assets/photos/…" }))
+      m.video && h("span", { class: "memory-play", "aria-hidden": "true", text: "▶" }),
+      h("span", { class: "placeholder" }, sprite("heart", 7), h("span", { text: m.video ? "add a video ♡" : "add a photo ♡" }), h("small", { text: m.video || m.photo || "assets/photos/…" }))
     );
-    if (m.photo) {
+    if (m.video) {
+      photoBtn.classList.add("is-video");
+      img.muted = true;
+      img.addEventListener("error", () => photoBtn.classList.add("is-missing"));
+      img.src = m.video + "#t=0.1"; // #t shows the first frame as a cover (iPhone too)
+    } else if (m.photo) {
       img.addEventListener("error", () => photoBtn.classList.add("is-missing"));
       img.src = m.photo;
     } else {
@@ -356,18 +365,26 @@
   const lb = $("#lightbox");
   const lbImg = $("#lbImg");
   const lbPhoto = $("#lbPhoto");
+  const lbVid = $("#lbVid");
   let lbIndex = 0;
+  const stopVideo = () => { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); };
 
   function showMemory(i) {
     if (!memories.length) return;
     lbIndex = (i + memories.length) % memories.length;
     const m = memories[lbIndex];
-    $("#lbName").textContent = `memory_${String(lbIndex + 1).padStart(2, "0")}.jpg`;
+    $("#lbName").textContent = `memory_${String(lbIndex + 1).padStart(2, "0")}.${m.video ? "mp4" : "jpg"}`;
     $("#lbTitle").textContent = m.title || "";
     $("#lbDate").textContent = m.date || "";
     $("#lbCaption").textContent = m.caption || "";
     lbPhoto.classList.remove("is-missing");
-    if (m.photo) {
+    stopVideo();
+    lbPhoto.classList.toggle("is-video", !!m.video);
+    if (m.video) {
+      lbVid.onerror = () => lbPhoto.classList.add("is-missing");
+      lbVid.src = m.video;
+      lbVid.play().catch(() => {}); // plays with sound since she tapped to open it
+    } else if (m.photo) {
       lbImg.onerror = () => lbPhoto.classList.add("is-missing");
       lbImg.src = m.photo;
       lbImg.alt = m.title || "";
@@ -381,6 +398,7 @@
     lb.showModal();
   }
   $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("close", stopVideo);
   $("#lbPrev").addEventListener("click", () => showMemory(lbIndex - 1));
   $("#lbNext").addEventListener("click", () => showMemory(lbIndex + 1));
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });

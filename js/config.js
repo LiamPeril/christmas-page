@@ -42,7 +42,7 @@ window.SITE = {
     { photo: "assets/photos/memory-7.jpg", title: "memory 7",  date: "", caption: "write a lil something here" },
     { photo: "assets/photos/memory-8.jpg", title: "memory 8",  date: "", caption: "write a lil something here" },
     { photo: "assets/photos/memory-9.jpg", title: "memory 9",  date: "", caption: "write a lil something here" },
-    { photo: "assets/photos/memory-10.jpg", title: "memory 10", date: "", caption: "write a lil something here" },
+    { video: "assets/photos/memory-10.mp4", title: "memory 10", date: "", caption: "write a lil something here" },
   ],
 
   /* ------------------------------------------------------------------------
