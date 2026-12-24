@@ -87,13 +87,13 @@ window.SITE = {
      add or remove entries to change how many frames there are.
      ------------------------------------------------------------------------ */
   galaxy: [
-    { date: "", title: "", frame: "heart",    image: "", letter: "" },
-    { date: "", title: "", frame: "polaroid", image: "", letter: "" },
-    { date: "", title: "", frame: "star",     image: "", letter: "" },
-    { date: "", title: "", frame: "mirror",   image: "", letter: "" },
-    { date: "", title: "", frame: "cd",       image: "", letter: "" },
-    { date: "", title: "", frame: "tv",       image: "", letter: "" },
-    { date: "", title: "", frame: "heart",    image: "", letter: "" },
+    { date: "", title: "Bestfriends", frame: "heart", image: "assets/photos/1.jpeg", letter: "" },
+    { date: "", title: "Newly Loved", frame: "polaroid", image: "assets/photos/2.jpeg", letter: "" },
+    { date: "", title: "First Con Together", frame: "star", image: "assets/photos/3.jpeg", letter: "" },
+    { date: "", title: "We're Official !", frame: "mirror", image: "assets/photos/4.jpeg", letter: "" },
+    { date: "", title: "MEFCC COMICCON", frame: "cd", image: "assets/photos/5.jpeg", letter: "" },
+    { date: "", title: "My Lois Lane", frame: "tv", image: "assets/photos/6.jpeg", letter: "" },
+    { date: "", title: "Now !", frame: "heart", image: "assets/photos/7.jpeg", letter: "" },
   ],
 
   /* ------------------------------------------------------------------------

@@ -225,12 +225,15 @@
     heart: `<svg viewBox="0 0 100 92" class="gf-shape"><path d="M50 88 C20 66 4 50 4 28 C4 12 16 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C84 4 96 12 96 28 C96 50 80 66 50 88Z" fill="url(#gfChrome)" stroke="#3a0a4f" stroke-width="3"/></svg>`,
     star: `<svg viewBox="0 0 100 96" class="gf-shape"><path d="M50 3 L63 34 L97 36 L71 58 L80 92 L50 73 L20 92 L29 58 L3 36 L37 34Z" fill="url(#gfChrome)" stroke="#3a0a4f" stroke-width="3" stroke-linejoin="round"/></svg>`,
   };
-  const labelOf = (item, i) => item.date || `chapter ${num(i)}`;
+  const labelOf = (item, i) => item.title || item.date || `chapter ${num(i)}`;
+  const fileOf = (item, i) => item.title
+    ? item.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") + ".jpg"
+    : `chapter_${num(i)}.txt`;
   layer.innerHTML = ITEMS.map((item, i) => {
     const look = LOOKS.includes(item.frame) ? item.frame : LOOKS[i % LOOKS.length];
     const pic = item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="gf-empty" aria-hidden="true">✦</span>`;
     return `
-      <button class="gf gf--${look}" type="button" data-i="${i}" aria-label="open chapter ${num(i)}${item.date ? ", " + esc(item.date) : ""}">
+      <button class="gf gf--${look}" type="button" data-i="${i}" aria-label="open ${esc(labelOf(item, i))}">
         <span class="gf-num">${num(i)}</span>
         <span class="gf-art">${SVGS[look] || ""}<span class="gf-pic">${pic}</span></span>
         <span class="gf-label">${esc(labelOf(item, i))}</span>
@@ -256,9 +259,12 @@
     if (!ITEMS.length) return;
     current = clamp(i, 0, ITEMS.length - 1);
     const item = ITEMS[current];
-    $("gpName").textContent = `chapter_${num(current)}.txt`;
+    $("gpName").textContent = fileOf(item, current);
     $("gpCount").textContent = `${num(current)} / ${num(ITEMS.length - 1)}`;
-    $("gpDate").textContent = item.date || "date coming soon";
+    $("gpDate").textContent = item.title && !item.letter ? item.title : item.date || item.title || "date coming soon";
+    $("gpPhoto").parentElement.classList.toggle("is-photo-only", !!item.image && !item.letter); // no letter yet: just the photo, big
+    const cap = $("gpDate").textContent;
+    $("gpPhoto").classList.toggle("is-caps", /[A-Z]{3}/.test(cap) && cap === cap.toUpperCase()); // ALL CAPS reads badly in the script font
     $("gpTitle").textContent = item.title || `chapter ${num(current)}`;
     const photo = $("gpPhoto"), img = $("gpImg");
     photo.classList.toggle("is-missing", !item.image);
