@@ -35,16 +35,16 @@ window.SITE = {
   // ✏️ EDIT HERE: change each title: "..." and caption: "..." (keep the quotes)
   // photo or video, + optional pos (which part stays in the square crop)
   memories: [
-    { photo: "assets/photos/p1.jpeg", pos: "50% 40%", title: "the first date", date: "", caption: "write a lil something about this moment here" },
-    { photo: "assets/photos/p2.jpeg", pos: "50% 59%", title: "that one trip", date: "", caption: "the inside joke that still makes us laugh" },
-    { photo: "assets/photos/p3.jpeg", pos: "50% 22%", title: "late night food", date: "", caption: "what we talked about until 3am" },
-    { photo: "assets/photos/p4.jpeg", pos: "50% 26%", title: "ur birthday", date: "", caption: "the face u made when u saw the cake" },
-    { photo: "assets/photos/p5.jpeg", pos: "50% 29%", title: "a random tuesday", date: "", caption: "nothing special happened & it was perfect" },
-    { photo: "assets/photos/p6.jpeg", pos: "50% 25%", title: "us, right now", date: "", caption: "& every memory we haven't made yet" },
-    { photo: "assets/photos/p7.jpeg", pos: "50% 15%", title: "memory 7", date: "", caption: "write a lil something here" },
-    { photo: "assets/photos/p8.jpeg", pos: "50% 15%", title: "memory 8", date: "", caption: "write a lil something here" },
-    { photo: "assets/photos/p9.jpeg", pos: "50% 24%", title: "memory 9", date: "", caption: "write a lil something here" },
-    { video: "assets/photos/v1.mp4", title: "memory 10", date: "", caption: "write a lil something here" },
+    { photo: "assets/photos/p1.jpeg", pos: "50% 40%", title: "Spider-Punk !!", date: "", caption: "Awww u got what you wanted :((" },
+    { photo: "assets/photos/p2.jpeg", pos: "50% 59%", title: "Cutie Patootie", date: "", caption: "Look at this cutie heh" },
+    { photo: "assets/photos/p3.jpeg", pos: "50% 22%", title: "Spider Anne", date: "", caption: "Brand New Day Aura" },
+    { photo: "assets/photos/p4.jpeg", pos: "50% 26%", title: "17th Birthday", date: "", caption: "Can't we be seventeen !!" },
+    { photo: "assets/photos/p5.jpeg", pos: "50% 29%", title: "so sexy", date: "", caption: "I love this so much ugh" },
+    { photo: "assets/photos/p6.jpeg", pos: "50% 25%", title: "Mr Kent & Ms Lane", date: "", caption: "That's my superhero" },
+    { photo: "assets/photos/p7.jpeg", pos: "50% 15%", title: "Sneaking Out", date: "", caption: "lil rascal came to see meh" },
+    { photo: "assets/photos/p8.jpeg", pos: "50% 15%", title: "Gorgeous", date: "", caption: "Absolutely stunning." },
+    { photo: "assets/photos/p9.jpeg", pos: "50% 24%", title: "Coffee Girl", date: "", caption: "So lucky with your triple shot iced shaken white mocha." },
+    { video: "assets/photos/v1.mp4", title: "My Veronica Saywer", date: "", caption: "alpha sigma, skibidi toilet" },
   ],
 
   /* ------------------------------------------------------------------------
