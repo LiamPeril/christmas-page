@@ -1177,7 +1177,7 @@ main { padding: 0 18px; }
   animation: flash 0.9s ease-out forwards;
 }
 @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
-.bouquet-reveal { max-width: 900px; margin: 0 auto; text-align: center; }
+.bouquet-reveal { max-width: 1200px; margin: 0 auto; text-align: center; }
 .bouquet-only { width: 100%; }
 .bouquet-only canvas { display: block; margin: 0 auto; outline: none; filter: saturate(1.08) drop-shadow(0 0 30px rgba(200, 120, 255, 0.25)); }
 .bouquet-note {

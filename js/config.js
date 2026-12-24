@@ -201,5 +201,6 @@ window.SITE = {
     tilt: 0.30,   // camera tilt (higher = looking down into it more)
     lean: 0.0,    // tip the bouquet sideways (0 = upright)
     intro: true,  // flowers bloom in one by one the first time it's seen
+    size: 1.2,    // how big the bouquet is: 1 = old size (80% of the screen tall), 1.2 = almost full screen
   },
 };

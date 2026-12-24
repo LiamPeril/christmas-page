@@ -36,6 +36,8 @@
   const INTRO = (BQ.intro ?? true) && !reduceMotion;
   const SWAY_AMP = 0.7; // radians either side of the front view
   const ROLL = BQ.lean ?? 0.0;
+  const ZOOM = Math.min(1.25, Math.max(0.6, BQ.size ?? 1.0)); // how big the bouquet is drawn (height-wise)
+  const DARK_CORE = BQ.darkCore ?? false;          // dark shading between the flowers
   const FPS = 30;
   const FONT = '"Courier New", Courier, monospace';
 
@@ -674,8 +676,10 @@
         const d = dx * LX - dy * LY + nzv * LZ;
         const b = clamp(0.15 + 0.3 * Math.max(0, d), 0, 0.999);
         zbuf[k] = zz;
-        chars[k] = CORE_SHADE[trunc(b * CORE_SHADE.length)];
-        colors[k] = CORE_DARK[trunc(b * CORE_DARK.length)];
+        if (DARK_CORE) {
+          chars[k] = CORE_SHADE[trunc(b * CORE_SHADE.length)];
+          colors[k] = CORE_DARK[trunc(b * CORE_DARK.length)];
+        } // otherwise the gaps stay see-through (no dark blob behind the flowers)
       }
     }
   }
@@ -1037,7 +1041,7 @@
     cellH = cellW * 2;
     cols = Math.max(40, Math.floor(W / cellW));
     const wantRows = Math.round(((cols - 2) / LAYOUT_W) * LAYOUT_H) + 3;
-    const maxRows = Math.floor((window.innerHeight * 0.8) / cellH);
+    const maxRows = Math.floor((window.innerHeight * Math.min(0.98, 0.8 * ZOOM)) / cellH); // size 1 = 80% of the screen tall
     rows = Math.max(24, Math.min(wantRows, maxRows));
     scale = Math.max(1, Math.min((rows - 2) / LAYOUT_H, (cols - 2) / LAYOUT_W));
 
