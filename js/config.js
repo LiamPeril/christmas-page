@@ -67,7 +67,7 @@ window.SITE = {
     paragraphs: [
       "Merry Christmas to my one and only best friend in the entire world and the love of my life. I'm sorry I couldn't write you a proper letter, and I do apologize for making you sad at night. So, I made this (with the help of best friend) for you since I like coding <:",
       "I can't believe we're spending Christmas together. I'm actually so happy. I'm always going to love you so much and always support you no matter what. I hope you can still love me even though I always give you a hard time. I cherish your words, and I do appreciate it when you call me out.",
-      "I love you, Sophia. I always will. Thank you for coming into my life and for being the sole reason I am who I am today. I pray you have good health, as well as your dogs, Sparky and Skyy, and our many, many children: Dio, Giorno, Narancia, Jolyne, Diavolo, and Bucciarati. By the time you're reading this, I have probably given you the gift already ! I hope you named them well.",
+      "I love you, Sophia. I always will. Thank you for coming into my life and for being the sole reason I am who I am today. I pray you have good health, as well as your dogs, Sparky and Skyy, and our many, many children: Dio, Giorno, Narancia, Jolyne, Diavolo, and Bucciarati. When I give you your gift, I hope you name them well !",
       "If you haven't thought of a name yet, here's a few I recommend:\n- Father Pucci\n- Voldemort\n- Saitama\n- Seymour",
       "Feel free to choose !! Hehehe.",
       "Merry Christmas and Happy New Year to you, my Iron Anne.\nMany more to come !!!",
