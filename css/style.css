@@ -838,6 +838,7 @@ main { padding: 0 18px; }
 .gp-inner.is-photo-only .gp-photo { width: min(100%, 400px, calc((92vh - 300px) * 0.75)); max-width: none; justify-self: center; }
 .gp-inner.is-photo-only .gp-photo-pic { aspect-ratio: 3 / 4; }
 .gp-inner.is-photo-only .gp-photo figcaption { font-family: var(--script); font-size: 2.3rem; padding: 12px 6px 16px; color: #8a2bb0; }
+.gp-title.is-caps { font-family: var(--hand); font-weight: 700; font-size: 2.2rem; letter-spacing: 1px; }
 .gp-inner.is-photo-only .gp-photo.is-caps figcaption { font-family: var(--hand); font-weight: 700; font-size: 2.1rem; letter-spacing: 1px; }
 .gp-photo-pic img { object-position: 50% 35%; }
 .gf-pic img { object-position: 50% 30%; }

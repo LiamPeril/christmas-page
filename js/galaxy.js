@@ -231,7 +231,7 @@
     : `chapter_${num(i)}.txt`;
   layer.innerHTML = ITEMS.map((item, i) => {
     const look = LOOKS.includes(item.frame) ? item.frame : LOOKS[i % LOOKS.length];
-    const pic = item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="gf-empty" aria-hidden="true">✦</span>`;
+    const pic = `<span class="gf-empty" aria-hidden="true">✦</span>`; // the photo stays a surprise until the frame is opened
     return `
       <button class="gf gf--${look}" type="button" data-i="${i}" aria-label="open ${esc(labelOf(item, i))}">
         <span class="gf-num">${num(i)}</span>
@@ -261,10 +261,9 @@
     const item = ITEMS[current];
     $("gpName").textContent = fileOf(item, current);
     $("gpCount").textContent = `${num(current)} / ${num(ITEMS.length - 1)}`;
-    $("gpDate").textContent = item.title && !item.letter ? item.title : item.date || item.title || "date coming soon";
-    $("gpPhoto").parentElement.classList.toggle("is-photo-only", !!item.image && !item.letter); // no letter yet: just the photo, big
-    const cap = $("gpDate").textContent;
-    $("gpPhoto").classList.toggle("is-caps", /[A-Z]{3}/.test(cap) && cap === cap.toUpperCase()); // ALL CAPS reads badly in the script font
+    $("gpDate").textContent = item.date || "\u2661";
+    const name = item.title || "";
+    $("gpTitle").classList.toggle("is-caps", /[A-Z]{3}/.test(name) && name === name.toUpperCase()); // ALL CAPS reads badly in the script font
     $("gpTitle").textContent = item.title || `chapter ${num(current)}`;
     const photo = $("gpPhoto"), img = $("gpImg");
     photo.classList.toggle("is-missing", !item.image);
