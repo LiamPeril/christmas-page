@@ -87,7 +87,7 @@ window.SITE = {
      add or remove entries to change how many frames there are.
      ------------------------------------------------------------------------ */
   galaxy: [
-    { date: "", title: "Bestfriends", frame: "heart", image: "assets/photos/1.jpeg", letter: "" },
+    { date: "", title: "Bestfriends", frame: "heart", image: "assets/photos/1.jpeg", letter: "When we were just two best friends getting to know each other, who would eventually fall in love !\n\nYou know, sometimes I wish I could go back to this time so I could relive it all over again with you." },
     { date: "", title: "Newly Loved", frame: "polaroid", image: "assets/photos/2.jpeg", letter: "" },
     { date: "", title: "First Con Together", frame: "star", image: "assets/photos/3.jpeg", letter: "" },
     { date: "", title: "We're Official !", frame: "mirror", image: "assets/photos/4.jpeg", letter: "" },
