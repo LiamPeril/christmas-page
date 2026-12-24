@@ -59,7 +59,7 @@
     const sync = () => {
       const playing = player.classList.contains("is-playing");
       ipod.classList.toggle("is-playing", playing);
-      now.textContent = playing ? "♪ " + title.textContent : "♪ our playlist";
+      now.textContent = playing ? "♪ " + title.textContent : "♪ sophia anne playlist";
     };
     new MutationObserver(sync).observe(player, { attributes: true, attributeFilter: ["class"], subtree: true, childList: true, characterData: true });
     sync();
